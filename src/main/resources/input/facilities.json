@@ -1,0 +1,98 @@
+[
+  {
+    "facilityId": "FAC-001",
+    "counterpartyId": "CPTY-001",
+    "facilityType": "LOAN",
+    "limit": 10000000.00,
+    "currency": "EUR",
+    "exposureClass": "CORPORATE",
+    "approachType": "STD",
+    "lgdType": null,
+    "maturityYears": null,
+    "_comment": "French corporate — STD, external rating BBB → RW 100%"
+  },
+  {
+    "facilityId": "FAC-002",
+    "counterpartyId": "CPTY-002",
+    "facilityType": "BOND",
+    "limit": 5000000.00,
+    "currency": "EUR",
+    "exposureClass": "BANK",
+    "approachType": "IRBA_FOUNDATION",
+    "lgdType": "SENIOR_UNSECURED",
+    "maturityYears": 2.0,
+    "_comment": "German bank bond — IRBA-F, PD=0.30%, LGD=45%, M=2y"
+  },
+  {
+    "facilityId": "FAC-003",
+    "counterpartyId": "CPTY-003",
+    "facilityType": "BOND",
+    "limit": 20000000.00,
+    "currency": "EUR",
+    "exposureClass": "SOVEREIGN",
+    "approachType": "STD",
+    "lgdType": null,
+    "maturityYears": null,
+    "_comment": "French government bond — STD, external rating AAA_AA → RW 0%"
+  },
+  {
+    "facilityId": "FAC-004",
+    "counterpartyId": "CPTY-004",
+    "facilityType": "LOAN",
+    "limit": 2000000.00,
+    "currency": "EUR",
+    "exposureClass": "CORPORATE",
+    "approachType": "STD",
+    "lgdType": null,
+    "maturityYears": null,
+    "_comment": "SME loan — STD, unrated counterparty → fallback UNRATED → RW 100%"
+  },
+  {
+    "facilityId": "FAC-005",
+    "counterpartyId": "CPTY-005",
+    "facilityType": "REVOLVING_CREDIT",
+    "limit": 8000000.00,
+    "currency": "EUR",
+    "exposureClass": "CORPORATE",
+    "approachType": "IRBA_FOUNDATION",
+    "lgdType": "SENIOR_UNSECURED",
+    "maturityYears": 2.0,
+    "_comment": "Spanish corporate revolving — IRBA-F, PD=1.50%, LGD=45%, M=2y"
+  },
+  {
+    "facilityId": "FAC-006",
+    "counterpartyId": "CPTY-006",
+    "facilityType": "LOAN",
+    "limit": 3000000.00,
+    "currency": "EUR",
+    "exposureClass": "CORPORATE",
+    "approachType": "IRBA_FOUNDATION",
+    "lgdType": "SUBORDINATED",
+    "maturityYears": 5.0,
+    "_comment": "Italian corporate sub-debt — IRBA-F, PD=3.00%, LGD=75%, M=5y (capped)"
+  },
+  {
+    "facilityId": "FAC-007",
+    "counterpartyId": "CPTY-007",
+    "facilityType": "LOAN",
+    "limit": 15000000.00,
+    "currency": "EUR",
+    "exposureClass": "BANK",
+    "approachType": "STD",
+    "lgdType": null,
+    "maturityYears": null,
+    "_comment": "UK bank interbank — STD, external rating AAA_AA → RW 20%"
+  },
+  {
+    "facilityId": "FAC-008",
+    "counterpartyId": "CPTY-008",
+    "facilityType": "REVOLVING_CREDIT",
+    "limit": 500000.00,
+    "currency": "EUR",
+    "exposureClass": "RETAIL",
+    "approachType": "IRBA_FOUNDATION",
+    "lgdType": "SENIOR_UNSECURED",
+    "maturityYears": null,
+    "_comment": "Retail credit card — IRBA-F retail, PD=2.00%, LGD=45%, no maturity adj"
+  }
+]

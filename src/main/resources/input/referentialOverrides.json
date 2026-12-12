@@ -1,0 +1,19 @@
+[
+  {
+    "target": "CCF_REFERENTIAL",
+    "entries": [
+      { "facilityType": "LOAN",             "ccfPct": 98.00 },
+      { "facilityType": "REVOLVING_CREDIT", "ccfPct": 74.00 }
+    ]
+  },
+  {
+    "target": "STD_NOTATION",
+    "entries": [
+      { "counterpartyId": "CPTY-001", "asOfDate": "2024-12-31", "externalRating": "BBB" }
+    ]
+  },
+  {
+    "target": "IRB_NOTATION",
+    "sql": "SELECT counterparty_id, CASE WHEN counterparty_id = 'CPTY-002' THEN 0.5 ELSE pd END AS pd FROM IRB_NOTATION"
+  }
+]

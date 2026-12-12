@@ -1,0 +1,22 @@
+[
+  {
+    "facilityType": "LOAN",
+    "ccfPct": 100.00
+  },
+  {
+    "facilityType": "REVOLVING_CREDIT",
+    "ccfPct": 75.00
+  },
+  {
+    "facilityType": "BOND",
+    "ccfPct": 100.00
+  },
+  {
+    "facilityType": "GUARANTEE",
+    "ccfPct": 100.00
+  },
+  {
+    "facilityType": "UNCOMMITTED_LINE",
+    "ccfPct": 0.00
+  }
+]

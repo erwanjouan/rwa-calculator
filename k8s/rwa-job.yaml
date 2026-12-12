@@ -1,0 +1,61 @@
+---
+# ── RWA Calculator Job ────────────────────────────────────────────────────────
+# Runs spark-submit inside a pod that has access to the cluster and the data PVC.
+# The pod uses the same 'rwa-calculator' image (which bundles the fat JAR and
+# default input files), then writes results to the shared PVC at /data/output.
+#
+# To trigger a new run:
+#   kubectl delete job rwa-job -n rwa-spark   # clean previous run
+#   kubectl apply  -f k8s/rwa-job.yaml
+#   kubectl logs -f job/rwa-job -n rwa-spark
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: rwa-job
+  namespace: rwa-spark
+spec:
+  backoffLimit: 0       # don't retry on failure — fail fast for training
+  template:
+    spec:
+      restartPolicy: Never
+      enableServiceLinks: false
+      containers:
+        - name: rwa-job
+          image: rwa-calculator:latest
+          imagePullPolicy: Never    # image is local (built with docker build, not pushed to registry)
+          command:
+            - /opt/spark/bin/spark-submit
+            - --master
+            - spark://spark-master:7077
+            - --deploy-mode
+            - client
+            - --executor-memory
+            - 512m
+            - --conf
+            - spark.driver.host=$(POD_IP)
+            - /app/rwa-calculator-1.0-SNAPSHOT.jar
+            - --asOfDate
+            - "2024-12-31"
+            - --inputDir
+            - /data/input
+            - --outputDir
+            - /data/output
+          env:
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
+          resources:
+            requests:
+              cpu: "500m"
+              memory: "1Gi"
+            limits:
+              cpu: "1000m"
+              memory: "2Gi"
+          volumeMounts:
+            - name: rwa-data
+              mountPath: /data/output
+      volumes:
+        - name: rwa-data
+          persistentVolumeClaim:
+            claimName: rwa-data-pvc

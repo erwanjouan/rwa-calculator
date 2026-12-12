@@ -1,0 +1,28 @@
+# Multi-stage build: extracts Spark 3.5.1 from the official image,
+# then rebases it on Java 17 so our records-using codebase can run.
+#
+# Build:   docker build -f docker/Dockerfile.spark-java17 -t spark-java17:3.5.1 .
+# (Run from the rwa-calculator/ directory)
+
+# ── Stage 1: Spark distribution from the official image ───────────────────────
+FROM apache/spark:3.5.1 AS spark-dist
+
+# ── Stage 2: Java 17 runtime ──────────────────────────────────────────────────
+FROM eclipse-temurin:17-jre-jammy
+
+# Copy the full Spark installation (includes all jars, python, R, conf…)
+COPY --from=spark-dist /opt/spark /opt/spark
+
+# Reproduce the uid/gid used by the official apache/spark image so that
+# K8s SecurityContext settings stay compatible.
+RUN groupadd --gid 185 spark && \
+    useradd  --uid 185 --gid 185 --home /home/spark --create-home spark && \
+    mkdir -p /opt/spark/work && \
+    chown -R spark:spark /opt/spark/work /opt/spark/work-dir && \
+    chmod g+w /opt/spark/work /opt/spark/work-dir
+
+ENV SPARK_HOME=/opt/spark
+ENV PATH=$SPARK_HOME/bin:$PATH
+
+WORKDIR /opt/spark/work-dir
+USER 185

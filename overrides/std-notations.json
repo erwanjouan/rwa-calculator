@@ -1,0 +1,17 @@
+[
+  {
+    "counterpartyId": "CPTY-001",
+    "asOfDate": "2024-12-31",
+    "externalRating": "BBB"
+  },
+  {
+    "counterpartyId": "CPTY-003",
+    "asOfDate": "2024-12-31",
+    "externalRating": "AAA_AA"
+  },
+  {
+    "counterpartyId": "CPTY-007",
+    "asOfDate": "2024-12-31",
+    "externalRating": "AAA_AA"
+  }
+]

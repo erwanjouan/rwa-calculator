@@ -1,0 +1,42 @@
+[
+  {
+    "exposureClass": "SOVEREIGN",
+    "externalRating": "AAA_AA",
+    "riskWeightPct": 0.00
+  },
+  {
+    "exposureClass": "SOVEREIGN",
+    "externalRating": "A",
+    "riskWeightPct": 20.00
+  },
+  {
+    "exposureClass": "SOVEREIGN",
+    "externalRating": "BBB",
+    "riskWeightPct": 50.00
+  },
+  {
+    "exposureClass": "SOVEREIGN",
+    "externalRating": "BB",
+    "riskWeightPct": 100.00
+  },
+  {
+    "exposureClass": "SOVEREIGN",
+    "externalRating": "B",
+    "riskWeightPct": 100.00
+  },
+  {
+    "exposureClass": "SOVEREIGN",
+    "externalRating": "BELOW_B",
+    "riskWeightPct": 150.00
+  },
+  {
+    "exposureClass": "SOVEREIGN",
+    "externalRating": "UNRATED",
+    "riskWeightPct": 100.00
+  },
+  {
+    "exposureClass": "BANK",
+    "externalRating": "AAA_AA",
+    "riskWeightPct": 20.00
+  }
+]

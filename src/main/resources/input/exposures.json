@@ -1,0 +1,74 @@
+[
+  {
+    "exposureId": "EXP-001",
+    "facilityId": "FAC-001",
+    "counterpartyId": "CPTY-001",
+    "drawn": 8500000.00,
+    "undrawn": 1500000.00,
+    "asOfDate": "2024-12-31",
+    "_comment": "STD CORPORATE BBB — EAD = 8.5M + 100%×1.5M = 10M → RWA = 10M"
+  },
+  {
+    "exposureId": "EXP-002",
+    "facilityId": "FAC-002",
+    "counterpartyId": "CPTY-002",
+    "drawn": 5000000.00,
+    "undrawn": 0.00,
+    "asOfDate": "2024-12-31",
+    "_comment": "IRBA-F BANK bond fully drawn — EAD = 5M"
+  },
+  {
+    "exposureId": "EXP-003",
+    "facilityId": "FAC-003",
+    "counterpartyId": "CPTY-003",
+    "drawn": 20000000.00,
+    "undrawn": 0.00,
+    "asOfDate": "2024-12-31",
+    "_comment": "STD SOVEREIGN AAA_AA — EAD = 20M → RWA = 0"
+  },
+  {
+    "exposureId": "EXP-004",
+    "facilityId": "FAC-004",
+    "counterpartyId": "CPTY-004",
+    "drawn": 1800000.00,
+    "undrawn": 200000.00,
+    "asOfDate": "2024-12-31",
+    "_comment": "STD CORPORATE UNRATED (no notation in referential) — EAD = 1.9M → RWA = 1.9M"
+  },
+  {
+    "exposureId": "EXP-005",
+    "facilityId": "FAC-005",
+    "counterpartyId": "CPTY-005",
+    "drawn": 4000000.00,
+    "undrawn": 4000000.00,
+    "asOfDate": "2024-12-31",
+    "_comment": "IRBA-F CORPORATE revolving — EAD = 4M + 75%×4M = 7M"
+  },
+  {
+    "exposureId": "EXP-006",
+    "facilityId": "FAC-006",
+    "counterpartyId": "CPTY-006",
+    "drawn": 3000000.00,
+    "undrawn": 0.00,
+    "asOfDate": "2024-12-31",
+    "_comment": "IRBA-F CORPORATE sub-debt fully drawn — EAD = 3M"
+  },
+  {
+    "exposureId": "EXP-007",
+    "facilityId": "FAC-007",
+    "counterpartyId": "CPTY-007",
+    "drawn": 12000000.00,
+    "undrawn": 3000000.00,
+    "asOfDate": "2024-12-31",
+    "_comment": "STD BANK AAA_AA — EAD = 12M + 100%×3M = 15M → RWA = 3M"
+  },
+  {
+    "exposureId": "EXP-008",
+    "facilityId": "FAC-008",
+    "counterpartyId": "CPTY-008",
+    "drawn": 350000.00,
+    "undrawn": 150000.00,
+    "asOfDate": "2024-12-31",
+    "_comment": "IRBA-F RETAIL credit card — EAD = 350K + 75%×150K = 462.5K"
+  }
+]

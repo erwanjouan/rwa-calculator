@@ -1,0 +1,22 @@
+[
+  {
+    "counterpartyId": "CPTY-002",
+    "asOfDate": "2024-12-31",
+    "pd": 0.003
+  },
+  {
+    "counterpartyId": "CPTY-005",
+    "asOfDate": "2024-12-31",
+    "pd": 0.015
+  },
+  {
+    "counterpartyId": "CPTY-006",
+    "asOfDate": "2024-12-31",
+    "pd": 0.030
+  },
+  {
+    "counterpartyId": "CPTY-008",
+    "asOfDate": "2024-12-31",
+    "pd": 0.020
+  }
+]

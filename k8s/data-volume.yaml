@@ -1,0 +1,34 @@
+---
+# ── PersistentVolume — Docker Desktop HostPath ────────────────────────────────
+# Docker Desktop maps /Users on the Mac host into the K8s VM automatically,
+# so a HostPath PV pointing to a local directory works out of the box.
+# Adjust hostPath.path to wherever you want output files to land on your laptop.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: rwa-data-pv
+  namespace: rwa-spark
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteMany
+  hostPath:
+    path: /Users/erwanjouan/Development/event-storming/simulation/rwa-calculator/output
+  storageClassName: ""
+  persistentVolumeReclaimPolicy: Retain
+
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: rwa-data-pvc
+  namespace: rwa-spark
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 1Gi
+  storageClassName: ""
+  volumeName: rwa-data-pv
