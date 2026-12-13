@@ -8,14 +8,11 @@ A minimalist **Risk-Weighted Assets** calculator for credit risk training, imple
 
 Clean Architecture — domain has zero external dependencies.
 
-```
-External World
-      ↓
-Infrastructure  (Spark 3.5.1 on K8s, JSON referentials, Jackson shaded)
-      ↓
-Application     (use case ComputeRwa + port interfaces)
-      ↓
-Domain          (pure Java — Exposure, Facility, formulas)
+```mermaid
+graph TD
+    A[External World] --> B["Infrastructure<br/>Spark 3.5.1 on K8s, JSON referentials, Jackson shaded"]
+    B --> C["Application<br/>use case ComputeRwa + port interfaces"]
+    C --> D["Domain<br/>pure Java — Exposure, Facility, formulas"]
 ```
 
 **Domain layer** (`domain/`) — pure Java, no framework:
@@ -47,38 +44,27 @@ Domain          (pure Java — Exposure, Facility, formulas)
 
 The job runs in **client deploy mode**: the driver (`RwaSparkJob`) executes inside the `rwa-job` K8s pod, while executors run inside the `spark-worker` pods. The Spark master (`spark-master` pod) acts as a resource broker only — it assigns worker slots to the application and then steps out of the data path entirely.
 
-```
-  rwa-job pod (driver)              spark-master pod        spark-worker pods (executors)
-  ─────────────────────────────     ───────────────         ──────────────────────────────────────
-  RwaSparkJob
-  SparkReferentialLoader                                     SparkRwaProcessor
-  JsonInputLoader                                            StdRwaCalculator
-  JsonResultWriter                                           IrbaFoundationRwaCalculator
+```mermaid
+sequenceDiagram
+    participant D as rwa-job pod (driver)
+    participant M as spark-master pod
+    participant W as spark-worker pods (executors)
 
-  ① REGISTRATION  ──────────────► app-XXXX registered
-                                  2 worker slots allocated ──────────────────────────────────────►
+    Note over D: RwaSparkJob / SparkReferentialLoader<br/>JsonInputLoader / JsonResultWriter
+    Note over W: SparkRwaProcessor<br/>StdRwaCalculator / IrbaFoundationRwaCalculator
 
-  ② BROADCAST (Netty, driver → all executors, one-shot per variable)
-     5 Maps serialised and pushed via BlockManager:
-     ccfMap, stdMap, irbMap, rwMap, facilityMap  ──────────────────────────────────────────────►
-                                                              stored in executor-local BlockManager
-                                                              (never re-fetched for this application)
+    D->>M: ① REGISTRATION
+    M-->>W: app-XXXX registered — 2 worker slots allocated
 
-  ③ TASK DISPATCH (Netty RPC, one message per partition)
-     SparkRwaProcessor closure  ──────────────────────────────────────────────────────────────►
-     + List<Exposure> partition                               for each Exposure in partition:
-                                                                broadcast values resolved from
-                                                                local cache (no network hop)
-                                                                process(exposure, asOfDate)
-                                                                → StdRwaCalculator  or
-                                                                  IrbaFoundationRwaCalculator
+    D->>W: ② BROADCAST (Netty, one-shot)<br/>ccfMap, stdMap, irbMap, rwMap, facilityMap
+    Note over W: stored in executor-local BlockManager<br/>(never re-fetched for this application)
 
-  ④ RESULT COLLECTION (Netty block transfer, executor → driver)
-     List<ProcessingResult> ◄─────────────────────────────────────────────────────────────────
-                                                              (one result record per exposure)
+    D->>W: ③ TASK DISPATCH (Netty RPC)<br/>SparkRwaProcessor closure + List[Exposure] partition
+    Note over W: broadcast values resolved from local cache<br/>process(exposure, asOfDate)<br/>→ StdRwaCalculator or IrbaFoundationRwaCalculator
 
-  ⑤ WRITE (driver-side, local filesystem / PVC)
-     JsonResultWriter → rwa-results-{asOfDate}.json
+    W-->>D: ④ RESULT COLLECTION (Netty block transfer)<br/>List[ProcessingResult]
+
+    Note over D: ⑤ WRITE (driver-side)<br/>JsonResultWriter → rwa-results-{asOfDate}.json
 ```
 
 **Key design points:**
@@ -96,16 +82,12 @@ The SQLite database (`referential.db`) holds the canonical referential values an
 
 ### Loading pipeline
 
-```
-SQLite (referential.db)
-      ↓  loadXxxMap()
-   base Map
-      ↓  Map.putAll(entries overrides)       ← key/value replacements from "entries" blocks
-   merged Map
-      ↓  Spark SQL SELECT                    ← expression-based transform from "sql" block (optional)
-   final Map
-      ↓  jsc.broadcast()
-   executor-local BlockManager cache
+```mermaid
+graph TD
+    A[(SQLite referential.db)] -->|"loadXxxMap()"| B[base Map]
+    B -->|"Map.putAll — key/value replacements from entries blocks"| C[merged Map]
+    C -->|"Spark SQL SELECT — expression-based transform from sql block (optional)"| D[final Map]
+    D -->|"jsc.broadcast()"| E[executor-local BlockManager cache]
 ```
 
 Each step is optional and independent per table. The SQLite file is read-only throughout.
